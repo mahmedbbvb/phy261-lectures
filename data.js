@@ -844,8 +844,8 @@ window.APP_DATA = {
     "Hydrophobic head & Hydrophilic tail",
     "Two hydrophobic parts"
    ],
-   "a": 2,
-   "x": "الـ amphiphilic معناها إن الجزيء فيه جزء بيحب الماء (hydrophilic) وجزء بيكرهه (hydrophobic) — وده اللي بيسمح للـ phospholipids يكوّنوا الـ lipid bilayer."
+   "a": 0,
+   "x": "الـ amphiphilic معناها إن الجزيء فيه جزء محب للماء (hydrophilic head) وجزء كاره للماء (hydrophobic tail) — والـ phospholipids بتكوّن الـ bilayer بالشكل ده."
   },
   {
    "n": 16,
@@ -1363,8 +1363,8 @@ window.APP_DATA = {
     "sudden, fast, transitory, and propagating",
     "sudden, slow, transitory, and propagating"
    ],
-   "a": 1,
-   "x": "الـ action potential تغير مفاجئ وسريع ووقتي (transitory) في الـ resting membrane potential، وبيرجع بعدها لنفس الحالة."
+   "a": 2,
+   "x": "تعريف المحاضرة: تغير مفاجئ وسريع ووقتي (transitory) ومنتشر (propagating) في الـ resting membrane potential — يعني بيمشي للقطعة اللي جنبه بنفس الشدة من غير ما يضعف."
   },
   {
    "n": 10,
@@ -2000,8 +2000,8 @@ window.APP_DATA = {
     "Normal bone density",
     "Osteopenia"
    ],
-   "a": 0,
-   "x": "T-score −2 أو أقل معناه osteoporosis (هشاشة عظام)؛ والـ osteopenia بين −1 و−2.5."
+   "a": 3,
+   "x": "T-score بين −1 و−2.5 معناه osteopenia، والـ osteoporosis بيبدأ من −2.5 أو أقل — فـ −2 بتقع في مدى الـ osteopenia."
   },
   {
    "n": 11,
