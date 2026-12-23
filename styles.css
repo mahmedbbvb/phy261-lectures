@@ -363,3 +363,23 @@ body.is-locked{overflow:hidden}
 
 /* question figure (label questions) */
 .qfig{display:block;width:100%;max-width:540px;margin:0 auto 10px;border-radius:12px;border:1px solid #e5e9f2;background:#fff}
+
+/* ---- every question in order ---- */
+.alllist{display:grid; gap:12px; max-width:640px; margin-inline:auto}
+.allq{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 13px}
+.allq-head{display:flex; align-items:center; gap:7px; margin-bottom:8px}
+.allq-tag{font-size:11px; font-weight:700; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:2px 8px}
+.allq-q{direction:ltr; text-align:left; font-size:15.5px; line-height:1.5; color:#111827; font-weight:600; margin:0 0 9px; overflow-wrap:break-word}
+.allq-q .cue{background:#fff3b0; color:#7a4b00; border-radius:4px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone; font-weight:800}
+.allq-opts{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.allq-opts li{direction:ltr; text-align:left; display:flex; gap:8px; align-items:flex-start; font-size:14.5px; line-height:1.45; color:#374151; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#fff}
+.allq-opts li .ol{font-weight:700; color:var(--muted); flex:0 0 auto}
+.allq-opts li .ot{unicode-bidi:isolate; overflow-wrap:break-word; flex:1 1 auto}
+.allq-opts li.ok{background:var(--ok-bg); border-color:var(--ok-line); color:var(--ok-ink); font-weight:700}
+.allq-opts li.ok .ol{color:var(--ok-ink)}
+.allq-opts li .tick{flex:0 0 auto; color:var(--ok-line); font-weight:900}
+.allq-exp{margin-top:9px; border-top:1px dashed var(--line); padding-top:8px}
+.allq-exp summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--accent); list-style:none}
+.allq-exp summary::-webkit-details-marker{display:none}
+.allq-exptext{margin-top:7px; font-size:14px; line-height:1.7; color:#374151}
+.allq .qfig{max-width:100%; margin:0 0 9px}

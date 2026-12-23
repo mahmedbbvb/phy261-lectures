@@ -14,6 +14,7 @@
     <button class="brand brand-btn" id="brandBtn" type="button">بنك البايو فيزكس · بالمحاضرات</button>
     <div class="tabs" id="tabs" hidden>
       <button class="tab is-active" id="tabQuiz" type="button">الأسئلة</button>
+      <button class="tab" id="tabAll" type="button">كل الأسئلة</button>
       <button class="tab" id="tabRules" type="button">بصمجة</button>
       <button class="tab" id="tabExp" type="button">المحاضرة</button>
       <button class="tab" id="tabMistakes" type="button">الأخطاء <span class="badge" id="mistakeBadge">0</span></button>
@@ -74,6 +75,14 @@
     </div>
   </section>
 
+  <section id="allView" hidden>
+    <div class="home-head">
+      <h2>كل أسئلة المحاضرة</h2>
+      <p class="muted">الأسئلة ورا بعض بترتيب البنك، الإجابة الصح محددة، والكلمة الملوّنة هي مفتاح حفظ السؤال.</p>
+    </div>
+    <div id="allList" class="alllist"></div>
+  </section>
+
   <section id="rulesView" hidden>
     <div class="home-head">
       <h2>بصمجة المحاضرة</h2>
@@ -127,7 +136,7 @@
   </div>
 </div>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script src="app.js?v=3"></script>
 </body>
 </html>

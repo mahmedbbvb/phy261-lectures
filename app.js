@@ -21,6 +21,7 @@
     brandBtn: document.getElementById('brandBtn'),
     tabs: document.getElementById('tabs'),
     tabQuiz: document.getElementById('tabQuiz'),
+    tabAll: document.getElementById('tabAll'),
     tabRules: document.getElementById('tabRules'),
     tabExp: document.getElementById('tabExp'),
     tabMistakes: document.getElementById('tabMistakes'),
@@ -41,6 +42,8 @@
     explainBox: document.getElementById('explainBox'),
     explainAns: document.getElementById('explainAns'),
     explainText: document.getElementById('explainText'),
+    allView: document.getElementById('allView'),
+    allList: document.getElementById('allList'),
     rulesView: document.getElementById('rulesView'),
     rulesList: document.getElementById('rulesList'),
     expView: document.getElementById('expView'),
@@ -133,10 +136,11 @@
   /* ---------------- views ---------------- */
 
   function setActiveTab(v) {
-    [el.tabQuiz, el.tabRules, el.tabExp, el.tabMistakes].forEach(function (t) {
+    [el.tabQuiz, el.tabAll, el.tabRules, el.tabExp, el.tabMistakes].forEach(function (t) {
       t.classList.remove('is-active');
     });
     if (v === 'quiz') el.tabQuiz.classList.add('is-active');
+    if (v === 'all') el.tabAll.classList.add('is-active');
     if (v === 'rules') el.tabRules.classList.add('is-active');
     if (v === 'exp') el.tabExp.classList.add('is-active');
     if (v === 'mistakes') el.tabMistakes.classList.add('is-active');
@@ -147,6 +151,7 @@
     var home = state.exp === null;
     el.homeView.hidden = !home;
     el.quizView.hidden = home || v !== 'quiz';
+    el.allView.hidden = home || v !== 'all';
     el.rulesView.hidden = home || v !== 'rules';
     el.expView.hidden = home || v !== 'exp';
     el.mistakesView.hidden = home || v !== 'mistakes';
@@ -165,6 +170,7 @@
     el.brandBtn.textContent = '‹ المحاضرة ' + exp.num + ' · ' + exp.ar;
     setActiveTab(v);
     if (v === 'quiz') renderQuiz();
+    if (v === 'all') renderAll();
     if (v === 'rules') renderRules();
     if (v === 'exp') renderExps();
     if (v === 'mistakes') renderMistakes();
@@ -233,6 +239,8 @@
       el.counter.textContent = 'سؤال ' + (state.cur + 1) + ' من ' + s.total;
     } else if (state.view === 'mistakes') {
       el.counter.textContent = 'الأخطاء: ' + s.no;
+    } else if (state.view === 'all') {
+      el.counter.textContent = 'كل الأسئلة: ' + s.total;
     } else if (state.view === 'rules') {
       el.counter.textContent = 'بصمجة: ' + expRules().length + ' قاعدة';
     } else {
@@ -372,6 +380,53 @@
     jumpTo(arrIndex);
   }
 
+  /* ---------------- every question in order ---------------- */
+
+  function htmlEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function cueMarkup(q) {
+    var t = String(q.q || ''), c = String(q.cue || '');
+    if (!c) return htmlEsc(t);
+    var i = t.toLowerCase().indexOf(c.toLowerCase());
+    if (i < 0) return htmlEsc(t);
+    return htmlEsc(t.slice(0, i)) +
+      '<mark class="cue">' + htmlEsc(t.slice(i, i + c.length)) + '</mark>' +
+      htmlEsc(t.slice(i + c.length));
+  }
+
+  function renderAll() {
+    var list = [];
+    QS.forEach(function (q, i) { if (q.e === state.exp) list.push(i); });
+    var html = '';
+    list.forEach(function (i) {
+      var q = QS[i];
+      html += '<article class="allq">';
+      html += '<div class="allq-head"><span class="qchip">Q' + q.n + '</span>' +
+              (q.img ? '<span class="allq-tag">صورة</span>' : '') + '</div>';
+      if (q.img) html += '<img class="qfig" src="' + q.img + '" alt="">';
+      html += '<p class="allq-q">' + cueMarkup(q) + '</p>';
+      html += '<ul class="allq-opts">';
+      q.o.forEach(function (o, k) {
+        var ok = k === q.a;
+        html += '<li class="' + (ok ? 'ok' : '') + '">' +
+          '<span class="ol">' + 'ABCD'.charAt(k) + '</span>' +
+          '<span class="ot">' + htmlEsc(o) + '</span>' +
+          (ok ? '<span class="tick">✓</span>' : '') + '</li>';
+      });
+      html += '</ul>';
+      if (q.x) {
+        html += '<details class="allq-exp"><summary>الشرح</summary>' +
+          '<div class="allq-exptext">' + explanationMarkup(q.x) + '</div></details>';
+      }
+      html += '</article>';
+    });
+    el.allList.innerHTML = html;
+    renderMeta();
+  }
+
   /* ---------------- rules ---------------- */
 
   function expQNums(expId) {
@@ -457,6 +512,7 @@
     if (state.exp !== null) goHome();
   });
   el.tabQuiz.addEventListener('click', function () { showView('quiz'); });
+  el.tabAll.addEventListener('click', function () { showView('all'); });
   el.tabRules.addEventListener('click', function () { showView('rules'); });
   el.tabExp.addEventListener('click', function () { showView('exp'); });
   el.tabMistakes.addEventListener('click', function () { showView('mistakes'); });
