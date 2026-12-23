@@ -167,7 +167,7 @@
     }
 
     var exp = expById(state.exp);
-    el.brandBtn.textContent = '‹ المحاضرة ' + exp.num + ' · ' + exp.ar;
+    el.brandBtn.textContent = brandText(exp);
     setActiveTab(v);
     if (v === 'quiz') renderQuiz();
     if (v === 'all') renderAll();
@@ -175,6 +175,11 @@
     if (v === 'exp') renderExps();
     if (v === 'mistakes') renderMistakes();
     window.scrollTo(0, 0);
+  }
+
+  function brandText(exp) {
+    var narrow = (window.innerWidth || 0) < 520;
+    return narrow ? ('‹ المحاضرة ' + exp.num) : ('‹ المحاضرة ' + exp.num + ' · ' + exp.ar);
   }
 
   function renderHome() {
@@ -591,6 +596,13 @@
     state.order.forEach(function (i) { state.perm[i] = shuffled(QS[i].o.map(function (_, k) { return k; })); });
     state.cur = 0;
     showView('quiz');
+  });
+
+  window.addEventListener('resize', function () {
+    if (state.exp !== null) {
+      var e2 = expById(state.exp);
+      if (e2) el.brandBtn.textContent = brandText(e2);
+    }
   });
 
   document.addEventListener('keydown', function (ev) {
