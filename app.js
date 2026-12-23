@@ -410,12 +410,12 @@
     var e = expById(state.exp);
     var html = '<div class="exp is-open" data-id="' + e.id + '">' +
       '<div class="exp-body">' +
-        '<div class="exp-sec"><h3>عن المحاضرة</h3><p>' + terms(e.goal) + '</p></div>' +
+        '<div class="exp-sec"><h3>اللي البنك بيسأل عليه</h3><p>' + terms(e.goal) + '</p></div>' +
         '<div class="exp-sec"><h3>الفكرة الأساسية</h3><p>' + terms(e.idea) + '</p></div>' +
         '<div class="exp-sec"><h3>القوانين والمعادلات</h3><p>' + terms(e.law) + '</p></div>' +
-        '<div class="exp-sec"><h3>مصطلحات لازم تعرفها</h3><p>' + terms(e.measure) + '</p></div>' +
+        '<div class="exp-sec"><h3>مصطلحات بتتسأل</h3><p>' + terms(e.measure) + '</p></div>' +
         '<div class="exp-sec"><h3>الخلاصة</h3><p>' + terms(e.result) + '</p></div>' +
-        (e.note ? '<div class="exp-sec exp-note"><h3>نقطة امتحان</h3><p>' + terms(e.note) + '</p></div>' : '') +
+        (e.note ? '<div class="exp-sec exp-note"><h3>أخطاء شائعة</h3><p>' + terms(e.note) + '</p></div>' : '') +
       '</div></div>';
     el.expList.innerHTML = html;
     renderMeta();
