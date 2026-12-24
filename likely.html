@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4338ca">
+<title>الأسئلة المتوقعة · بايو فيزكس PHY261</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234338ca'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D9%81%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#dfe3ea;
+  --accent:#4338ca; --accent-soft:#eef0fe;
+  --ok-bg:#dcfce7; --ok-line:#16a34a; --ok-ink:#14532d;
+  --warn-bg:#fff7ed; --warn-line:#fdba74;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:10px 12px 8px;backdrop-filter:saturate(1.2) blur(6px)}
+.bar{max-width:660px;margin-inline:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-size:14.5px;font-weight:700;color:var(--accent)}
+.tabs{margin-inline-start:auto;display:flex;gap:5px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:#374151;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.tab.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab .n{background:#e5e7eb;color:#374151;border-radius:999px;min-width:18px;padding:0 5px;font-size:11px;line-height:18px;text-align:center}
+.tab.is-active .n{background:rgba(255,255,255,.25);color:#fff}
+.sub{max-width:660px;margin:8px auto 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+main{padding:12px 12px 40px;max-width:660px;margin:0 auto}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:12px;font-size:13px;line-height:1.75}
+.note b{color:var(--accent)}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.lg{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid}
+.lg.t1{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.lg.t2{background:#ecfeff;border-color:#a5f3fc;color:#155e75}
+.lg.t3{background:#fefce8;border-color:#fde68a;color:#854d0e}
+.lg.t4{background:#f3f4f6;border-color:#e5e7eb;color:#4b5563}
+.lec{margin:18px 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lec h2{font-size:15.5px;font-weight:800}
+.lec .cnt{font-size:12px;color:var(--muted);font-weight:600}
+.lec .en{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.qhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.qchip{font-size:11.5px;font-weight:700;color:#374151;background:#eef1f5;border:1px solid #e2e6ec;border-radius:999px;padding:3px 9px;direction:ltr}
+.qtext{font-size:14.5px;line-height:1.65;direction:ltr;text-align:left;unicode-bidi:isolate}
+.opts{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.55;direction:ltr;text-align:left;background:#fbfbfc}
+.opt .l{font-weight:800;color:#6b7280;min-width:14px}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink);font-weight:600}
+.reveal{margin-top:10px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700}
+.why{margin-top:10px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:9px 11px;font-size:12.8px;line-height:1.7;color:#7c2d12}
+.why b{color:#9a3412}
+.dropcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.dropcard .qt{font-size:13px;direction:ltr;text-align:left;color:#374151;margin:6px 0 8px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.fbtn{flex:1 1 140px;text-align:center;text-decoration:none;border:1px solid var(--line);background:#fff;color:#374151;border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700}
+.fbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.tb{border:1px solid var(--line);background:#fff;color:#374151;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600}
+.tb.on{background:#111827;border-color:#111827;color:#fff}
+@media(max-width:359px){.brand{font-size:13px}.tab{font-size:11.5px;padding:5px 8px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="bar">
+    <span class="brand">الأسئلة المتوقعة · PHY261</span>
+    <div class="tabs">
+      <button class="tab is-active" id="tabNear" type="button">الأقرب <span class="n" id="nNear">0</span></button>
+      <button class="tab" id="tabAll" type="button">كل البنك <span class="n" id="nAll">0</span></button>
+    </div>
+  </div>
+  <p class="sub" id="subline">…</p>
+</header>
+
+<main>
+  <div class="note" id="intro"></div>
+  <div class="legend">
+    <span class="lg t1">حساب / مثال محلول في المحاضرة</span>
+    <span class="lg t2">تعريف المحاضرة نفسه</span>
+    <span class="lg t3">شكل من المحاضرة</span>
+    <span class="lg t4">نقطة من المحاضرة</span>
+  </div>
+  <div class="toolbar">
+    <button class="tb" id="showAll" type="button">اظهر كل الإجابات</button>
+    <button class="tb" id="hideAll" type="button">اخفي كل الإجابات</button>
+  </div>
+  <div id="list"></div>
+  <div id="dropWrap" hidden>
+    <div class="lec"><h2>أسئلة برّه المحاضرات</h2><span class="cnt" id="dropCnt"></span></div>
+    <div id="dropList"></div>
+  </div>
+  <div class="foot">
+    <a class="fbtn primary" href="./index.html">بنك الأسئلة بالمحاضرات</a>
+    <a class="fbtn" href="https://mahmedbbvb.github.io/">كل المواد</a>
+  </div>
+</main>
+
+<script src="likely.js?v=1"></script>
+<script>
+(function(){
+  var D = window.LIKELY;
+  var mode = 'near';           // near | all
+  var open = {};               // key -> revealed
+
+  function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;}
+  function key(it){return it.e+'#'+it.n;}
+  var LECNAME = {};
+  D.lectures.forEach(function(l){LECNAME[l.id]=l;});
+
+  document.getElementById('nNear').textContent = D.totals.near;
+  document.getElementById('nAll').textContent = D.totals.all;
+
+  document.getElementById('intro').innerHTML =
+    'البنك ده هو بنك الدكتور نفسه (ملف <b>Full Course Question Bank</b>، متسجّل باسم د. أحمد بيومي ونفس تاريخ المحاضرات). ' +
+    'قارنت الـ <b>' + (D.totals.all + D.totals.dropped) + '</b> سؤال بالمحاضرات العشرة: <b>' + D.totals.all + '</b> منهم نقطتهم موجودة فعلًا في المحاضرة، و<b>' + D.totals.dropped + '</b> بس مش موجودين خالص (تحت في الآخر). ' +
+    'يعني مفيش حشو تسيبه — اللي يفرق هو الأولوية: ' +
+    '<b>' + D.totals.near + '</b> سؤال (حساب وأمثلة محلولة + التعريفات + الأشكال) دول أقرب حاجة، ' +
+    'والباقي نقاط عادية من المحاضرة. كل سؤال مكتوب تحته هو بيختبر أنهي نقطة بالظبط.';
+
+  document.getElementById('subline').textContent =
+    'امتحان النهاردة — ' + D.totals.near + ' سؤال أقرب من ' + D.totals.all + '، مقسّمين على المحاضرات. اضغط «الإجابة» تشوف المفتاح وليه السؤال متوقع.';
+
+  function card(it){
+    var c = el('div','card');
+    var head = el('div','qhead');
+    head.appendChild(el('span','qchip','Q'+it.n));
+    head.appendChild(el('span','lg t'+it.t, it.t===1?'حساب':it.t===2?'تعريف':it.t===3?'شكل':'نقطة'));
+    c.appendChild(head);
+    c.appendChild(el('p','qtext', esc(it.q)));
+
+    var ul = el('ul','opts');
+    it.o.forEach(function(o,i){
+      var li = el('li','opt');
+      li.appendChild(el('span','l', String.fromCharCode(97+i)));
+      li.appendChild(el('span','', esc(o)));
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+
+    var btn = el('button','reveal','الإجابة');
+    btn.type='button';
+    var why = el('div','why','<b>ليه متوقع:</b> ' + esc(it.w));
+    why.hidden = true;
+
+    btn.onclick = function(){
+      var on = why.hidden;
+      why.hidden = !on;
+      btn.textContent = on ? 'اخفي' : 'الإجابة';
+      var lis = ul.querySelectorAll('.opt');
+      lis[it.a].classList.toggle('ok', on);
+    };
+    c.appendChild(btn);
+    c.appendChild(why);
+    c._reveal = function(v){ if(v && why.hidden) btn.click(); if(!v && !why.hidden) btn.click(); };
+    return c;
+  }
+
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  function render(){
+    var host = document.getElementById('list');
+    host.innerHTML='';
+    var items = D.items.filter(function(it){ return mode==='all' ? true : it.t<=3; });
+    var cards = [];
+    D.lectures.forEach(function(l){
+      var mine = items.filter(function(it){return it.e===l.id;});
+      if(!mine.length) return;
+      var h = el('div','lec');
+      h.appendChild(el('h2','','المحاضرة '+l.num+' — '+l.ar));
+      h.appendChild(el('span','cnt', mine.length+' سؤال'));
+      h.appendChild(el('span','en', l.en));
+      host.appendChild(h);
+      mine.forEach(function(it){ var c = card(it); cards.push(c); host.appendChild(c); });
+    });
+    host._cards = cards;
+    document.getElementById('dropWrap').hidden = (mode!=='all');
+  }
+
+  document.getElementById('showAll').onclick = function(){
+    (document.getElementById('list')._cards||[]).forEach(function(c){c._reveal(true);});
+  };
+  document.getElementById('hideAll').onclick = function(){
+    (document.getElementById('list')._cards||[]).forEach(function(c){c._reveal(false);});
+  };
+
+  document.getElementById('tabNear').onclick = function(){
+    mode='near';
+    document.getElementById('tabNear').classList.add('is-active');
+    document.getElementById('tabAll').classList.remove('is-active');
+    render();
+  };
+  document.getElementById('tabAll').onclick = function(){
+    mode='all';
+    document.getElementById('tabAll').classList.add('is-active');
+    document.getElementById('tabNear').classList.remove('is-active');
+    render();
+  };
+
+  // dropped
+  var dl = document.getElementById('dropList');
+  document.getElementById('dropCnt').textContent = D.dropped.length + ' سؤال';
+  D.dropped.forEach(function(d){
+    var c = el('div','dropcard');
+    var head = el('div','qhead');
+    head.appendChild(el('span','qchip','Q'+d.n));
+    head.appendChild(el('span','lg t4','مش في المحاضرة'));
+    c.appendChild(head);
+    c.appendChild(el('div','qt', esc(d.q)));
+    c.appendChild(el('div','why','<b>ليه مش في القايمة:</b> ' + esc(d.w)));
+    dl.appendChild(c);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
